@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Grok Voice Input",
+  "version": "1.0.0",
+  "description": "Use Grok's speech-to-text on any webpage. Hold Alt+V to speak, release to insert text.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["https://grok.com/*", "https://www.grok.com/*"],
+      "js": ["content.js"],
+      "css": ["indicator.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://grok.com/*", "https://www.grok.com/*"],
+      "js": ["grok-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,63 @@
+/* indicator.css - Floating status indicator for voice recording */
+
+#grok-voice-indicator {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+#grok-voice-indicator.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#grok-voice-indicator .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#grok-voice-indicator.recording .dot {
+  background: #ef4444;
+  animation: grok-pulse 1s ease-in-out infinite;
+}
+
+#grok-voice-indicator.recognizing .dot {
+  background: transparent;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-top-color: #f59e0b;
+  animation: grok-spin 0.6s linear infinite;
+}
+
+#grok-voice-indicator.done .dot {
+  background: #22c55e;
+}
+
+#grok-voice-indicator.error .dot {
+  background: #ef4444;
+}
+
+@keyframes grok-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes grok-spin {
+  to { transform: rotate(360deg); }
+}
